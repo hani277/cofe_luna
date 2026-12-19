@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="منوی دیجیتال کافه؛ نوشیدنی مورد علاقه‌ات را پیدا کن.">
+
+  <title> منوی دیجیتال کافه لونا</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand" aria-label="صفحه اصلی موکا">
+      <span class="brand-icon">L</span>
+      <span>کافه لونا<span class="brand-dot">.</span></span>
+    </a>
+
+    <a href="#menu" class="top-link">مشاهده منو <span>↙</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow"><span class="status-dot"></span> یک فنجان حال خوب</span>
+
+        <h1>لحظه‌ات را<br>با یک قهوه <span>زیباتر کن.</span></h1>
+
+        <p>
+          از عطر قهوه تازه گرم تا طعم نوشیدنی‌های خنک؛
+          انتخاب بعدی تو همین‌جاست.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">دیدن منو <span>←</span></a>
+          <a href="#advisor" class="btn btn-light">پیشنهاد مخصوص من</a>
+        </div>
+
+        <div class="hero-note">
+          <span>✳</span>
+          <span>انتخابی به سلیقه تو، آماده برای لحظه‌های تو</span>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+        src="images/luna-cafe.png" alt="کافه لونا">
+        <div class="image-caption">
+          <span class="caption-icon">☕</span>
+          <div>
+            <strong>لحظه‌ای برای خودت</strong>
+            <small>Freshly brewed, just for you</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE MENU</span>
+          <h2>منوی کافه</h2>
+          <p>طعم مورد علاقه‌ات را پیدا کن.</p>
+        </div>
+        <span class="menu-count" id="menuCount">۰ محصول</span>
+      </div>
+
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="اسم نوشیدنی رو جست‌وجو کن..."
+          aria-label="جست‌وجوی نوشیدنی"
+        >
+        <kbd>⌕</kbd>
+      </label>
+
+      <div class="filters" aria-label="فیلتر دسته‌بندی منو">
+        <button class="filter-btn active" data-category="all">همه</button>
+        <button class="filter-btn" data-category="hot">نوشیدنی گرم</button>
+        <button class="filter-btn" data-category="cold">نوشیدنی سرد</button>
+        <button class="filter-btn" data-category="dessert">کیک و دسر</button>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <!-- محصولات با JavaScript نمایش داده می‌شوند -->
+      </div>
+
+      <p class="empty-message" id="emptyMessage" hidden>
+        محصولی با این مشخصات پیدا نشد. جست‌وجوی دیگری امتحان کن.
+      </p>
+    </section>
+
+
+    <section class="cart-section" id="cart">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR ORDER</span>
+          <h2>سبد سفارش</h2>
+          <p>انتخاب‌هایت را بررسی و برای کافه ارسال کن.</p>
+        </div>
+        <span class="menu-count" id="cartCount">۰ محصول</span>
+      </div>
+      <div class="cart-card">
+        <div id="cartItems" class="cart-items">
+          <p class="cart-empty">هنوز محصولی به سبد اضافه نکرده‌ای.</p>
+        </div>
+        <div class="cart-total-row">
+          <strong>مبلغ کل</strong>
+          <strong id="cartTotal">۰ تومان</strong>
+        </div>
+        <div class="cart-customer-fields">
+          <label>نام مشتری (اختیاری)
+            <input id="customerName" type="text" maxlength="60" placeholder="نام شما">
+          </label>
+          <label>شماره میز (اختیاری)
+            <input id="tableNumber" type="text" maxlength="20" placeholder="مثلاً ۴">
+          </label>
+        </div>
+        <label class="cart-note-label" for="orderNote">یادداشت سفارش (اختیاری)</label>
+        <textarea id="orderNote" rows="3" maxlength="500" placeholder="مثلاً لاته با شیر کم‌چرب و بدون شکر"></textarea>
+        <div class="cart-actions">
+          <button type="button" class="btn btn-primary" id="sendWhatsApp">ارسال با واتساپ</button>
+          <button type="button" class="btn btn-light" id="sendTelegram">ارسال با تلگرام</button>
+        </div>
+        <p class="cart-help" id="orderStatus" aria-live="polite">برای ارسال سفارش، یکی از پیام‌رسان‌ها را انتخاب کن.</p>
+      </div>
+    </section>
+
+    <section class="advisor-section" id="advisor">
+      <div class="advisor-copy">
+        <span class="eyebrow">YOUR PERSONAL PICK</span>
+        <h2>نمی‌دونی چی سفارش بدی؟</h2>
+        <p>
+          چند سؤال کوتاه جواب بده تا براساس سلیقه‌ات
+          یک نوشیدنی مناسب پیشنهاد بدیم.
+        </p>
+        <div class="advisor-features">
+          <span>✳ متناسب با سلیقه تو</span>
+          <span>✳ سریع و ساده</span>
+        </div>
+      </div>
+
+      <div class="advisor-card">
+        <div class="advisor-progress">
+          <span>انتخاب سلیقه</span>
+          <span>۳ سؤال کوتاه</span>
+        </div>
+
+        <form id="advisorForm">
+          <fieldset>
+            <legend>۱. نوشیدنی رو چطور دوست داری؟</legend>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="temperature" value="hot" checked>
+                <span>☕ گرم</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="temperature" value="cold">
+                <span>🧊 سرد</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>۲. چه طعمی رو ترجیح می‌دی؟</legend>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="taste" value="mild" checked>
+                <span>ملایم</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="taste" value="bitter">
+                <span>تلخ</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="taste" value="sweet">
+                <span>شیرین</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>۳. با شیر یا بدون شیر؟</legend>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="milk" value="yes" checked>
+                <span>با شیر</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="milk" value="no">
+                <span>بدون شیر</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="milk" value="any">
+                <span>فرقی نداره</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary recommend-btn">
+            پیشنهاد نوشیدنی من <span>←</span>
+          </button>
+        </form>
+
+        <div id="recommendationResult" class="recommendation-result" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="qr-section" id="qr">
+      <div>
+        <span class="eyebrow">SCAN & EXPLORE</span>
+        <h2>منو همیشه همراهته.</h2>
+        <p>
+            نوشته 
+        </p>
+      </div>
+
+      <div class="qr-card">
+        <img id="qrImage" alt="QR Code منوی دیجیتال" hidden>
+        <div id="qrPlaceholder" class="qr-placeholder" aria-hidden="true">
+          <span>QR</span>
+          <span>...</span>
+        </div>
+        <strong id="qrStatus">آماده اتصال به منوی آنلاین</strong>
+        <small>اسکن کن، انتخاب کن، لذت ببر.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#" class="brand">
+      <span class="brand-icon">L</span>
+      <span>LUNA<span class="brand-dot">.</span></span>
+    </a>
+    <p>با عشق برای لحظه‌های قهوه‌ای تو.</p>
+    <span class="footer-copy">© لونا کافه</span>
+  </footer>
+
+</body>
+</html>
